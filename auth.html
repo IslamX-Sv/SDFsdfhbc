@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход/Регистрация | PRIME Drive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- EmailJS для реальной отправки писем -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(20, 20, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .logo .gold {
+            color: #D4AF37;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 60px;
+            padding: 5px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px;
+            border-radius: 50px;
+            color: rgba(255,255,255,0.6);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #D4AF37, #B8960C);
+            color: #0A0A0A;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .code-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .code-group input {
+            flex: 1;
+            margin-top: 0;
+        }
+
+        .code-group button {
+            padding: 14px 20px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            color: #D4AF37;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .code-group button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #D4AF37, #B8960C);
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #0A0A0A;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .google-btn {
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 14px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .google-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .divider span {
+            background: rgba(20, 20, 30, 0.95);
+            padding: 0 15px;
+            position: relative;
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #D4AF37;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .alert-success {
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid #28a745;
+            color: #28a745;
+        }
+
+        .alert-error {
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid #dc3545;
+            color: #dc3545;
+        }
+
+        .alert-info {
+            background: rgba(23, 162, 184, 0.2);
+            border: 1px solid #17a2b8;
+            color: #17a2b8;
+        }
+
+        .countdown {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 5px;
+        }
+
+        @media (max-width: 500px) {
+            .auth-container {
+                padding: 25px;
+            }
+            .code-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="logo">PRIME<span class="gold">DRIVE</span></div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">Вход</button>
+            <button class="tab-btn" onclick="switchTab('register')">Регистрация</button>
+        </div>
+
+        <div id="alert" class="alert"></div>
+
+        <!-- Форма входа -->
+        <div id="loginForm" class="auth-form active">
+            <div class="form-group">
+                <label>Email или номер телефона</label>
+                <input type="text" id="loginEmail" placeholder="example@mail.com или +7 (___) ___-__-__">
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="loginPassword" placeholder="Введите пароль">
+            </div>
+            <button class="btn-primary" onclick="handleLogin()">
+                <i class="fas fa-arrow-right"></i> Войти
+            </button>
+            
+            <div class="divider"><span>или</span></div>
+            
+            <button class="google-btn" onclick="handleGoogleLogin()">
+                <i class="fab fa-google"></i> Войти через Google
+            </button>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div id="registerForm" class="auth-form">
+            <div class="form-group">
+                <label>Как к вам обращаться?</label>
+                <input type="text" id="regName" placeholder="Имя и фамилия">
+            </div>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="example@mail.com">
+                <div class="code-group">
+                    <input type="text" id="emailCode" placeholder="Код из письма" style="display: none;">
+                    <button id="verifyEmailBtn" onclick="sendEmailCode()">Отправить код</button>
+                </div>
+                <div id="emailCountdown" class="countdown"></div>
+            </div>
+            
+            <div class="form-group">
+                <label>Номер телефона</label>
+                <input type="tel" id="regPhone" placeholder="+7 (___) ___-__-__">
+                <div class="code-group">
+                    <input type="text" id="phoneCode" placeholder="Код из SMS" style="display: none;">
+                    <button id="verifyPhoneBtn" onclick="sendPhoneCode()">Отправить код</button>
+                </div>
+                <div id="phoneCountdown" class="countdown"></div>
+            </div>
+            
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="regPassword" placeholder="Придумайте пароль (минимум 6 символов)">
+            </div>
+            <div class="form-group">
+                <label>Подтверждение пароля</label>
+                <input type="password" id="regPasswordConfirm" placeholder="Повторите пароль">
+            </div>
+            
+            <button class="btn-primary" onclick="handleRegister()">
+                <i class="fas fa-user-plus"></i> Зарегистрироваться
+            </button>
+        </div>
+
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Вернуться на главную
+        </a>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        let emailVerified = false;
+        let phoneVerified = false;
+        let emailCountdownTimer = null;
+        let phoneCountdownTimer = null;
+        let emailCodeSent = false;
+        let phoneCodeSent = false;
+
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('alert');
+            alertDiv.textContent = message;
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.style.display = 'block';
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabs = document.querySelectorAll('.tab-btn');
+            
+            if (tab === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+        }
+
+        function startCountdown(seconds, elementId, buttonId, onComplete) {
+            let remaining = seconds;
+            const countdownElement = document.getElementById(elementId);
+            const button = document.getElementById(buttonId);
+            
+            button.disabled = true;
+            
+            const timer = setInterval(() => {
+                remaining--;
+                if (countdownElement) {
+                    countdownElement.textContent = `Повторно через ${remaining} сек`;
+                }
+                
+                if (remaining <= 0) {
+                    clearInterval(timer);
+                    button.disabled = false;
+                    if (countdownElement) {
+                        countdownElement.textContent = '';
+                    }
+                    if (onComplete) onComplete();
+                }
+            }, 1000);
+            
+            return timer;
+        }
+
+        async function sendEmailCode() {
+            const email = document.getElementById('regEmail').value;
+            if (!email || !email.includes('@')) {
+                showAlert('Введите корректный email', 'error');
+                return;
+            }
+            
+            if (emailCodeSent) {
+                showAlert('Код уже отправлен. Подождите 60 секунд.', 'info');
+                return;
+            }
+            
+            showAlert('📧 Отправка кода на email...', 'info');
+            
+            const result = await requestVerificationCode(email, 'email');
+            
+            if (result) {
+                emailCodeSent = true;
+                document.getElementById('emailCode').style.display = 'block';
+                const btn = document.getElementById('verifyEmailBtn');
+                btn.textContent = 'Подтвердить код';
+                btn.onclick = () => verifyEmailCode();
+                
+                startCountdown(60, 'emailCountdown', 'verifyEmailBtn', () => {
+                    emailCodeSent = false;
+                    const btn2 = document.getElementById('verifyEmailBtn');
+                    btn2.textContent = 'Отправить код';
+                    btn2.onclick = () => sendEmailCode();
+                });
+                
+                showAlert(`📧 Код подтверждения отправлен на ${email}`, 'success');
+            } else {
+                showAlert('❌ Не удалось отправить код. Проверьте настройки в админ-панели.', 'error');
+            }
+        }
+
+        async function verifyEmailCode() {
+            const email = document.getElementById('regEmail').value;
+            const code = document.getElementById('emailCode').value;
+            
+            if (!code) {
+                showAlert('Введите код из письма', 'error');
+                return;
+            }
+            
+            const result = verifyCode(email, code);
+            if (result.success) {
+                emailVerified = true;
+                showAlert('✅ Email подтвержден!', 'success');
+                document.getElementById('emailCode').disabled = true;
+                const btn = document.getElementById('verifyEmailBtn');
+                btn.textContent = '✓ Подтвержден';
+                btn.disabled = true;
+            } else {
+                showAlert(result.message, 'error');
+            }
+        }
+
+        async function sendPhoneCode() {
+            const phone = document.getElementById('regPhone').value;
+            if (!phone || phone.length < 10) {
+                showAlert('Введите корректный номер телефона', 'error');
+                return;
+            }
+            
+            if (phoneCodeSent) {
+                showAlert('Код уже отправлен. Подождите 60 секунд.', 'info');
+                return;
+            }
+            
+            showAlert('📱 Отправка SMS кода...', 'info');
+            
+            const result = await requestVerificationCode(phone, 'phone');
+            
+            if (result) {
+                phoneCodeSent = true;
+                document.getElementById('phoneCode').style.display = 'block';
+                const btn = document.getElementById('verifyPhoneBtn');
+                btn.textContent = 'Подтвердить код';
+                btn.onclick = () => verifyPhoneCode();
+                
+                startCountdown(60, 'phoneCountdown', 'verifyPhoneBtn', () => {
+                    phoneCodeSent = false;
+                    const btn2 = document.getElementById('verifyPhoneBtn');
+                    btn2.textContent = 'Отправить код';
+                    btn2.onclick = () => sendPhoneCode();
+                });
+                
+                showAlert(`📱 SMS код отправлен на ${phone}`, 'success');
+            } else {
+                showAlert('❌ Не удалось отправить SMS. Проверьте настройки в админ-панели.', 'error');
+            }
+        }
+
+        async function verifyPhoneCode() {
+            const phone = document.getElementById('regPhone').value;
+            const code = document.getElementById('phoneCode').value;
+            
+            if (!code) {
+                showAlert('Введите код из SMS', 'error');
+                return;
+            }
+            
+            const result = verifyCode(phone, code);
+            if (result.success) {
+                phoneVerified = true;
+                showAlert('✅ Номер телефона подтвержден!', 'success');
+                document.getElementById('phoneCode').disabled = true;
+                const btn = document.getElementById('verifyPhoneBtn');
+                btn.textContent = '✓ Подтвержден';
+                btn.disabled = true;
+            } else {
+                showAlert(result.message, 'error');
+            }
+        }
+
+        async function handleRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+            
+            if (!name) {
+                showAlert('Введите ваше имя', 'error');
+                return;
+            }
+            
+            if (!email && !phone) {
+                showAlert('Укажите email или номер телефона', 'error');
+                return;
+            }
+            
+            if (!password || password.length < 6) {
+                showAlert('Пароль должен быть не менее 6 символов', 'error');
+                return;
+            }
+            
+            if (password !== passwordConfirm) {
+                showAlert('Пароли не совпадают', 'error');
+                return;
+            }
+            
+            if (email && !emailVerified) {
+                showAlert('Подтвердите email', 'error');
+                return;
+            }
+            
+            if (phone && !phoneVerified) {
+                showAlert('Подтвердите номер телефона', 'error');
+                return;
+            }
+            
+            const result = registerUser({
+                name: name,
+                email: email || null,
+                phone: phone || null,
+                password: password,
+                authProvider: 'email',
+                isVerified: true
+            });
+            
+            if (result.success) {
+                showAlert('✅ Регистрация успешна! Теперь вы можете войти.', 'success');
+                setTimeout(() => {
+                    switchTab('login');
+                    // Очищаем форму
+                    document.getElementById('regName').value = '';
+                    document.getElementById('regEmail').value = '';
+                    document.getElementById('regPhone').value = '';
+                    document.getElementById('regPassword').value = '';
+                    document.getElementById('regPasswordConfirm').value = '';
+                    emailVerified = false;
+                    phoneVerified = false;
+                    emailCodeSent = false;
+                    phoneCodeSent = false;
+                    document.getElementById('emailCode').style.display = 'none';
+                    document.getElementById('phoneCode').style.display = 'none';
+                    document.getElementById('verifyEmailBtn').textContent = 'Отправить код';
+                    document.getElementById('verifyEmailBtn').disabled = false;
+                    document.getElementById('verifyPhoneBtn').textContent = 'Отправить код';
+                    document.getElementById('verifyPhoneBtn').disabled = false;
+                }, 2000);
+            } else {
+                showAlert(result.message, 'error');
+            }
+        }
+
+        async function handleLogin() {
+            const login = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!login || !password) {
+                showAlert('Заполните все поля', 'error');
+                return;
+            }
+            
+            const result = loginUser(login, password);
+            
+            if (result.success) {
+                showAlert('Добро пожаловать!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            } else {
+                showAlert(result.message, 'error');
+            }
+        }
+
+        async function handleGoogleLogin() {
+            const result = googleLogin();
+            if (result.success) {
+                showAlert('Вход через Google успешен!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            } else {
+                showAlert(result.message, 'error');
+            }
+        }
+
+        // Инициализация EmailJS если есть настройки
+        function initEmailJS() {
+            const emailConfig = localStorage.getItem('emailjs_config');
+            if (emailConfig) {
+                const config = JSON.parse(emailConfig);
+                if (config.publicKey && typeof emailjs !== 'undefined') {
+                    emailjs.init(config.publicKey);
+                    console.log('EmailJS инициализирован');
+                }
+            }
+        }
+        
+        initEmailJS();
+        
+        // Проверяем, если пользователь уже авторизован - перенаправляем
+        if (isUserAuthenticated()) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Автопрокат Грозный</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0f0c1f;
+            color: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .back-link {
+            background: rgba(255,255,255,0.1);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.6);
+            padding: 12px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th {
+            background: rgba(255,107,107,0.2);
+            color: #ff8e53;
+        }
+
+        .add-form {
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-row input, .form-row textarea {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-row textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: rgba(255,50,50,0.8);
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .edit-btn {
+            background: rgba(50,150,255,0.8);
+            padding: 8px 16px;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+
+        .order-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .stats {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        .stat-card h2 {
+            font-size: 42px;
+            color: #ff8e53;
+        }
+
+        .car-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            border-radius: 32px;
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .image-container {
+            max-width: 100%;
+            max-height: 400px;
+            margin: 20px 0;
+            background: #0f0c1f;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .crop-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .crop-preset {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .crop-preset:hover {
+            background: #ff6b6b;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .photo-upload-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px dashed #ff8e53;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .rule-card-admin {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .rule-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            flex-wrap: wrap;
+        }
+
+        .rule-item input, .rule-item textarea {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: white;
+            flex: 1;
+        }
+
+        .rule-item textarea {
+            min-height: 60px;
+        }
+
+        .section-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title-input {
+            font-size: 20px;
+            font-weight: bold;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .content-line {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .content-line input {
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: white;
+        }
+
+        .add-line-btn {
+            background: rgba(50,150,255,0.6);
+            padding: 5px 12px;
+            font-size: 12px;
+        }
+
+        .remove-line-btn {
+            background: rgba(255,50,50,0.6);
+            padding: 5px 12px;
+            font-size: 12px;
+        }
+
+        /* Стили для выбора иконок */
+        .icon-picker-modal {
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+        }
+
+        .icon-search {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            color: white;
+        }
+
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .icon-item:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.05);
+        }
+
+        .icon-name {
+            font-size: 10px;
+            margin-top: 8px;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            word-break: break-all;
+        }
+
+        .icon-picker-btn {
+            background: rgba(212, 175, 55, 0.2);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #D4AF37;
+        }
+
+        .user-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .status-active {
+            background: rgba(40,167,69,0.2);
+            color: #28a745;
+        }
+
+        .status-blocked {
+            background: rgba(220,53,69,0.2);
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-user-shield"></i> Админ-панель | Автопрокат Грозный</h1>
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> На сайт</a>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('cars')">🚗 Управление машинами</button>
+        <button class="tab-btn" onclick="switchTab('orders')">📋 Заявки клиентов</button>
+        <button class="tab-btn" onclick="switchTab('shortRules')">📋 Короткие правила</button>
+        <button class="tab-btn" onclick="switchTab('fullRules')">📜 Полные правила</button>
+        <button class="tab-btn" onclick="switchTab('reviews')">⭐ Отзывы</button>
+        <button class="tab-btn" onclick="switchTab('chat')">💬 Чат</button>
+        <button class="tab-btn" onclick="switchTab('users')">👥 Пользователи</button>
+        <button class="tab-btn" onclick="switchTab('chatSettings')">⚙️ Настройки чата</button>
+        <button class="tab-btn" onclick="switchTab('telegram')">📨 Telegram</button>
+        <button class="tab-btn" onclick="switchTab('smsSettings')">📱 SMS/Email настройки</button>
+    </div>
+
+    <!-- Вкладка Машины -->
+    <div id="tab-cars" class="tab-content active">
+        <div class="add-form">
+            <h3 style="margin-bottom: 20px;">➕ Добавить новую машину</h3>
+            <div class="form-row">
+                <input type="text" id="newName" placeholder="Название (Mercedes E-Class)">
+                <input type="number" id="newPrice" placeholder="Цена за сутки">
+            </div>
+            <div class="form-row">
+                <input type="text" id="newFeatures" placeholder="Особенности (Кожа, Wi-Fi, Кондиционер)">
+            </div>
+            <div class="form-row">
+                <label class="photo-upload-btn">
+                    <i class="fas fa-camera"></i> Выбрать фото и отредактировать
+                    <input type="file" id="newPhoto" accept="image/*" onchange="openCropModal(this, null)">
+                </label>
+            </div>
+            <div id="newPhotoPreview"></div>
+            <button onclick="addNewCar()" style="margin-top: 15px;"><i class="fas fa-plus"></i> Добавить автомобиль</button>
+        </div>
+
+        <h3 style="margin: 30px 0 20px;">📋 Список автомобилей</h3>
+        <div id="carsList"></div>
+    </div>
+
+    <!-- Вкладка Заявки -->
+    <div id="tab-orders" class="tab-content">
+        <div id="ordersList"></div>
+    </div>
+
+    <!-- Вкладка Короткие правила -->
+    <div id="tab-shortRules" class="tab-content">
+        <div class="add-form">
+            <h3 style="margin-bottom: 20px;">➕ Добавить новое короткое правило</h3>
+            <div class="form-row">
+                <input type="text" id="newRuleTitle" placeholder="Название правила">
+                <div style="display: flex; gap: 10px; flex:1; min-width: 200px;">
+                    <input type="text" id="newRuleIcon" placeholder="Иконка (fa-id-card, fa-money-bill-wave и т.д.)">
+                    <button type="button" onclick="openIconPickerForNewRule()" style="background: rgba(212, 175, 55, 0.2); padding: 14px 20px;">
+                        <i class="fas fa-icons"></i> Выбрать
+                    </button>
+                </div>
+            </div>
+            <div class="form-row">
+                <textarea id="newRuleDesc" placeholder="Описание (необязательно)"></textarea>
+            </div>
+            <div class="form-row">
+                <textarea id="newRuleItems" placeholder="Пункты правил (каждый с новой строки)"></textarea>
+            </div>
+            <button onclick="addNewShortRule()"><i class="fas fa-plus"></i> Добавить правило</button>
+        </div>
+        <h3 style="margin: 30px 0 20px;">📋 Список коротких правил</h3>
+        <div id="shortRulesList"></div>
+    </div>
+
+    <!-- Вкладка Полные правила -->
+    <div id="tab-fullRules" class="tab-content">
+        <div class="add-form">
+            <h3 style="margin-bottom: 20px;">⚠️ Текст предупреждения</h3>
+            <div class="form-row">
+                <textarea id="warningText" rows="3" style="width:100%"></textarea>
+            </div>
+            <button onclick="saveWarningText()"><i class="fas fa-save"></i> Сохранить предупреждение</button>
+        </div>
+
+        <h3 style="margin: 30px 0 20px;">📋 Разделы полных правил</h3>
+        <div id="fullRulesSections"></div>
+        <button onclick="addNewSection()" style="margin-top: 20px;"><i class="fas fa-plus"></i> Добавить раздел</button>
+    </div>
+
+    <!-- Вкладка Отзывы -->
+    <div id="tab-reviews" class="tab-content">
+        <h3 style="margin-bottom: 20px;">⭐ Управление отзывами</h3>
+        <div id="reviewsList"></div>
+    </div>
+
+    <!-- Вкладка Чат -->
+    <div id="tab-chat" class="tab-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3>💬 История чата</h3>
+            <button onclick="clearChatHistory()" style="background: #dc3545;">🗑 Очистить чат</button>
+        </div>
+        <div id="chatHistory" style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 20px; max-height: 500px; overflow-y: auto;"></div>
+        <div style="margin-top: 20px;">
+            <h4>📝 Ответить в чат</h4>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="adminChatMessage" placeholder="Введите сообщение..." style="flex:1; padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; color: white;">
+                <button onclick="sendAdminChatMessage()">Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Вкладка Пользователи -->
+    <div id="tab-users" class="tab-content">
+        <h3 style="margin-bottom: 20px;">👥 Зарегистрированные пользователи</h3>
+        <div id="usersList"></div>
+    </div>
+
+    <!-- Вкладка Настройки чата -->
+    <div id="tab-chatSettings" class="tab-content">
+        <div class="add-form">
+            <h3 style="margin-bottom: 20px;">💬 Настройки отображения чата</h3>
+            <div class="form-row">
+                <input type="text" id="managerNameSetting" placeholder="Имя менеджера">
+            </div>
+            <div class="form-row">
+                <input type="text" id="adminNameSetting" placeholder="Имя администратора">
+            </div>
+            <div class="form-row">
+                <textarea id="welcomeMessageSetting" rows="3" placeholder="Приветственное сообщение в чате"></textarea>
+            </div>
+            <button onclick="saveChatSettings()"><i class="fas fa-save"></i> Сохранить настройки</button>
+        </div>
+    </div>
+
+<!-- Добавьте эту кнопку в раздел tabs -->
+<button class="tab-btn" onclick="switchTab('smsSettings')">📱 SMS/Email настройки</button>
+
+<!-- Добавьте эту вкладку -->
+<div id="tab-smsSettings" class="tab-content">
+    <div class="add-form">
+        <h3 style="margin-bottom: 20px;">📱 Настройка SMS (SMS.ru)</h3>
+        <div class="form-row">
+            <input type="text" id="smsApiKey" placeholder="API ключ от SMS.ru">
+        </div>
+        <div class="form-row">
+            <input type="text" id="smsSender" placeholder="Имя отправителя (до 11 символов)">
+        </div>
+        <div class="form-row">
+            <label style="display: flex; align-items: center; gap: 10px;">
+                <input type="checkbox" id="smsTestMode"> Тестовый режим (не отправлять реальные SMS)
+            </label>
+        </div>
+        <button onclick="saveSmsSettingsAdmin()"><i class="fas fa-save"></i> Сохранить настройки SMS</button>
+        
+        <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 16px;">
+            <h4>📌 Как получить API ключ SMS.ru:</h4>
+            <ol style="margin-top: 10px; padding-left: 20px; color: rgba(255,255,255,0.7);">
+                <li>Зарегистрируйтесь на <a href="https://sms.ru" target="_blank" style="color: #ff8e53;">sms.ru</a></li>
+                <li>Пополните баланс (минимально 100-200 руб для теста)</li>
+                <li>Перейдите в раздел "Настройки API"</li>
+                <li>Скопируйте API ключ и вставьте выше</li>
+                <li>Укажите имя отправителя (пройдет модерацию)</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="add-form" style="margin-top: 20px;">
+        <h3 style="margin-bottom: 20px;">📧 Настройка Email (EmailJS - бесплатно)</h3>
+        <div class="form-row">
+            <input type="text" id="emailjsServiceId" placeholder="Service ID">
+        </div>
+        <div class="form-row">
+            <input type="text" id="emailjsTemplateId" placeholder="Template ID">
+        </div>
+        <div class="form-row">
+            <input type="text" id="emailjsPublicKey" placeholder="Public Key">
+        </div>
+        <button onclick="saveEmailSettingsAdmin()"><i class="fas fa-save"></i> Сохранить настройки Email</button>
+        
+        <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 16px;">
+            <h4>📌 Как настроить EmailJS (бесплатно до 200 писем/месяц):</h4>
+            <ol style="margin-top: 10px; padding-left: 20px; color: rgba(255,255,255,0.7);">
+                <li>Зарегистрируйтесь на <a href="https://www.emailjs.com" target="_blank" style="color: #ff8e53;">emailjs.com</a></li>
+                <li>Подключите Email Service (Gmail, Yandex и др.)</li>
+                <li>Создайте Email Template с переменными: to_email, subject, message</li>
+                <li>Скопируйте Service ID, Template ID и Public Key</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="add-form" style="margin-top: 20px;">
+        <h3 style="margin-bottom: 20px;">📋 Логи отправки кодов</h3>
+        <div id="smsLogsList" style="max-height: 400px; overflow-y: auto;"></div>
+        <button onclick="clearSmsLogs()" style="margin-top: 15px; background: #dc3545;">🗑 Очистить логи</button>
+    </div>
+</div>
+
+    <!-- Вкладка Telegram -->
+    <div id="tab-telegram" class="tab-content">
+        <div class="add-form">
+            <h3 style="margin-bottom: 20px;">📨 Настройка Telegram уведомлений</h3>
+            <div class="form-row">
+                <input type="text" id="botToken" placeholder="Токен бота (например: 1234567890:ABCdefGHIjklmnoPQRstuvWXyz)">
+            </div>
+            <div class="form-row">
+                <input type="text" id="chatId" placeholder="Chat ID (например: 123456789)">
+            </div>
+            <button onclick="saveTelegramSettings()"><i class="fas fa-save"></i> Сохранить настройки</button>
+        </div>
+        
+        <div class="add-form" style="margin-top: 30px;">
+            <h3 style="margin-bottom: 20px;">📬 Уведомления</h3>
+            <div id="telegramNotifications" style="max-height: 400px; overflow-y: auto;"></div>
+            <button onclick="clearTelegramNotifications()" style="margin-top: 15px; background: #dc3545;">🗑 Очистить историю</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для редактирования фото -->
+<div id="cropModal" class="modal">
+    <div class="modal-content">
+        <h3><i class="fas fa-crop-alt"></i> Редактировать фото</h3>
+        <p style="color: #aaa; margin-bottom: 15px;">Обрежьте фото так, чтобы машина была в центре</p>
+        
+        <div class="crop-buttons">
+            <div class="crop-preset" onclick="setAspectRatio(16/9)">📺 16:9 (широкий)</div>
+            <div class="crop-preset" onclick="setAspectRatio(4/3)">📷 4:3 (классика)</div>
+            <div class="crop-preset" onclick="setAspectRatio(1/1)">⬜ 1:1 (квадрат)</div>
+            <div class="crop-preset" onclick="setAspectRatio(NaN)">🔄 Свободный</div>
+        </div>
+        
+        <div class="image-container">
+            <img id="cropImage" src="">
+        </div>
+        
+        <div class="modal-buttons">
+            <button onclick="closeCropModal()" style="background: #555;">Отмена</button>
+            <button onclick="applyCrop()">✅ Применить и сохранить</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для выбора иконок -->
+<div id="iconPickerModal" class="modal">
+    <div class="modal-content icon-picker-modal">
+        <h3><i class="fas fa-icons"></i> Выберите иконку</h3>
+        <input type="text" id="iconSearch" class="icon-search" placeholder="Поиск иконок..." onkeyup="filterIcons()">
+        <div id="iconsGrid" class="icons-grid"></div>
+        <div class="modal-buttons">
+            <button onclick="closeIconPicker()" style="background: #555;">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+    let cropper = null;
+    let currentFileInput = null;
+    let currentCarId = null;
+    let tempCroppedData = null;
+    let iconPickerCallback = null;
+
+    // ========== ОБЩИЕ ФУНКЦИИ ==========
+    function setAspectRatio(ratio) {
+        if (cropper) {
+            cropper.setAspectRatio(ratio);
+        }
+    }
+
+    function openCropModal(fileInput, carId) {
+        const file = fileInput.files[0];
+        if (!file) return;
+        
+        currentFileInput = fileInput;
+        currentCarId = carId;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const image = document.getElementById('cropImage');
+            image.src = e.target.result;
+            
+            const modal = document.getElementById('cropModal');
+            modal.classList.add('active');
+            
+            setTimeout(() => {
+                if (cropper) cropper.destroy();
+                cropper = new Cropper(image, {
+                    aspectRatio: 16/9,
+                    viewMode: 1,
+                    dragMode: 'move',
+                    autoCropArea: 0.9,
+                    cropBoxMovable: true,
+                    cropBoxResizable: true,
+                    background: false,
+                    guides: true,
+                    center: true,
+                    highlight: true
+                });
+            }, 100);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function closeCropModal() {
+        const modal = document.getElementById('cropModal');
+        modal.classList.remove('active');
+        if (cropper) {
+            cropper.destroy();
+            cropper = null;
+        }
+        currentFileInput = null;
+        currentCarId = null;
+    }
+
+    function applyCrop() {
+        if (!cropper) return;
+        
+        const canvas = cropper.getCroppedCanvas({
+            width: 800,
+            height: 450,
+            fillColor: '#0f0c1f'
+        });
+        
+        const croppedImageData = canvas.toDataURL('image/jpeg', 0.9);
+        tempCroppedData = croppedImageData;
+        
+        if (currentCarId === null) {
+            const previewDiv = document.getElementById('newPhotoPreview');
+            previewDiv.innerHTML = `<img src="${croppedImageData}" class="photo-preview" style="width:100px;height:56px;border-radius:12px;margin-top:10px;"><br><small>✅ Фото отредактировано</small>`;
+        } else {
+            updateCar(currentCarId, { image: croppedImageData });
+            renderCars();
+            renderStats();
+            alert('✅ Фото обновлено и отредактировано!');
+        }
+        
+        closeCropModal();
+        
+        if (currentFileInput) {
+            currentFileInput.value = '';
+        }
+    }
+
+    function renderStats() {
+        const cars = getCars();
+        const orders = getOrders();
+        const users = getAllUsers();
+        const statsDiv = document.getElementById('stats');
+        if(statsDiv) {
+            statsDiv.innerHTML = `
+                <div class="stat-card"><h2>${cars.length}</h2><p>Автомобилей</p></div>
+                <div class="stat-card"><h2>${orders.length}</h2><p>Заявок</p></div>
+                <div class="stat-card"><h2>${users.length}</h2><p>Пользователей</p></div>
+                <div class="stat-card"><h2>${orders.filter(o => {
+                    const date = new Date(o.date);
+                    const today = new Date();
+                    return date.toDateString() === today.toDateString();
+                }).length}</h2><p>Заявок сегодня</p></div>
+            `;
+        }
+    }
+
+    // ========== МАШИНЫ ==========
+    function renderCars() {
+        const cars = getCars();
+        const container = document.getElementById('carsList');
+        if(!container) return;
+        
+        container.innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Фото</th>
+                        <th>Название</th>
+                        <th>Цена</th>
+                        <th>Особенности</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${cars.map(car => `
+                        <tr>
+                            <td>${car.id}</td>
+                            <td>
+                                ${car.image && car.image.startsWith('data:image') 
+                                    ? `<img src="${car.image}" class="car-photo" style="cursor:pointer;" onclick="window.open('${car.image}')">` 
+                                    : '<i class="fas fa-car" style="font-size:30px;"></i>'}
+                                <div style="margin-top:8px;">
+                                    <label class="photo-upload-btn" style="font-size:12px;padding:5px 10px;">
+                                        📷 Редактировать фото
+                                        <input type="file" accept="image/*" onchange="openCropModal(this, ${car.id})" style="display:none;">
+                                    </label>
+                                </div>
+                            </td>
+                            <td><input type="text" id="name_${car.id}" value="${car.name.replace(/'/g, "\\'")}" style="background:transparent;color:white;border:1px solid rgba(255,255,255,0.2);padding:8px;border-radius:8px;width:100%;"></td>
+                            <td><input type="number" id="price_${car.id}" value="${car.price}" style="background:transparent;color:white;border:1px solid rgba(255,255,255,0.2);padding:8px;border-radius:8px;width:100px;"></td>
+                            <td><input type="text" id="features_${car.id}" value="${(car.features || '').replace(/'/g, "\\'")}" style="background:transparent;color:white;border:1px solid rgba(255,255,255,0.2);padding:8px;border-radius:8px;width:100%;"></td>
+                            <td>
+                                <button class="edit-btn" onclick="updateCarFromAdmin(${car.id})">💾 Сохранить</button>
+                                <button class="delete-btn" onclick="deleteCarFromAdmin(${car.id})">🗑 Удалить</button>
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        `;
+    }
+
+    function renderOrders() {
+        const orders = getOrders();
+        const container = document.getElementById('ordersList');
+        if(!container) return;
+        
+        if(orders.length === 0) {
+            container.innerHTML = '<p style="text-align:center;padding:50px;">📭 Пока нет заявок</p>';
+            return;
+        }
+        
+        container.innerHTML = orders.map(order => `
+            <div class="order-card">
+                <strong>📅 ${order.date}</strong><br>
+                👤 Имя: ${order.name}<br>
+                📞 Телефон: ${order.phone}<br>
+                🚗 Авто: ${order.car || 'Не указана'}<br>
+                <small>ID заявки: ${order.id}</small>
+            </div>
+        `).join('');
+    }
+
+    window.addNewCar = function() {
+        const name = document.getElementById('newName').value.trim();
+        const price = parseInt(document.getElementById('newPrice').value);
+        const features = document.getElementById('newFeatures').value.trim();
+        
+        if(!name || !price) {
+            alert('Заполните название и цену');
+            return;
+        }
+        
+        addCar({ 
+            name, 
+            price, 
+            features, 
+            image: tempCroppedData || null 
+        });
+        
+        document.getElementById('newName').value = '';
+        document.getElementById('newPrice').value = '';
+        document.getElementById('newFeatures').value = '';
+        document.getElementById('newPhotoPreview').innerHTML = '';
+        tempCroppedData = null;
+        
+        renderCars();
+        renderStats();
+        alert(`✅ Машина "${name}" добавлена!`);
+    }
+
+    window.updateCarFromAdmin = function(id) {
+        const name = document.getElementById(`name_${id}`).value;
+        const price = parseInt(document.getElementById(`price_${id}`).value);
+        const features = document.getElementById(`features_${id}`).value;
+        
+        updateCar(id, { name, price, features });
+        renderCars();
+        renderStats();
+        alert(`✅ Машина обновлена!`);
+    }
+
+    window.deleteCarFromAdmin = function(id) {
+        if(confirm('Удалить машину?')) {
+            deleteCar(id);
+            renderCars();
+            renderStats();
+            alert('✅ Машина удалена');
+        }
+    }
+
+    // ========== КОРОТКИЕ ПРАВИЛА ==========
+    function renderShortRules() {
+        const rules = getShortRules();
+        const container = document.getElementById('shortRulesList');
+        if(!container) return;
+        
+        container.innerHTML = rules.map(rule => `
+            <div class="rule-card-admin" id="rule-${rule.id}">
+                <div class="rule-item">
+                    <div style="flex:1">
+                        <label>Иконка:</label>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <i class="fas ${rule.icon}" style="font-size: 24px; color: #D4AF37;"></i>
+                            <input type="text" id="rule_icon_${rule.id}" value="${rule.icon}" placeholder="fa-id-card">
+                            <button type="button" class="icon-picker-btn" onclick="openIconPickerForRule(${rule.id})">
+                                <i class="fas fa-icons"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div style="flex:2">
+                        <label>Заголовок:</label>
+                        <input type="text" id="rule_title_${rule.id}" value="${rule.title.replace(/'/g, "\\'")}">
+                    </div>
+                </div>
+                <div class="rule-item">
+                    <div style="flex:1">
+                        <label>Описание:</label>
+                        <textarea id="rule_desc_${rule.id}" placeholder="Описание">${rule.description || ''}</textarea>
+                    </div>
+                </div>
+                <div class="rule-item">
+                    <div style="flex:2">
+                        <label>Пункты (каждый с новой строки):</label>
+                        <textarea id="rule_items_${rule.id}" rows="4" placeholder="Пункт 1&#10;Пункт 2&#10;Пункт 3">${(rule.listItems || []).join('\n')}</textarea>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                    <button class="edit-btn" onclick="updateShortRuleFromAdmin(${rule.id})">💾 Сохранить</button>
+                    <button class="delete-btn" onclick="deleteShortRuleFromAdmin(${rule.id})">🗑 Удалить</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    window.addNewShortRule = function() {
+        const title = document.getElementById('newRuleTitle').value.trim();
+        const icon = document.getElementById('newRuleIcon').value.trim();
+        const description = document.getElementById('newRuleDesc').value.trim();
+        const itemsText = document.getElementById('newRuleItems').value;
+        const listItems = itemsText.split('\n').filter(item => item.trim() !== '');
+        
+        if(!title || !icon) {
+            alert('Заполните название и иконку правила');
+            return;
+        }
+        
+        addShortRule({ 
+            title, 
+            icon, 
+            description, 
+            listItems: listItems.length ? listItems : []
+        });
+        
+        document.getElementById('newRuleTitle').value = '';
+        document.getElementById('newRuleIcon').value = '';
+        document.getElementById('newRuleDesc').value = '';
+        document.getElementById('newRuleItems').value = '';
+        
+        renderShortRules();
+        alert(`✅ Правило "${title}" добавлено!`);
+    }
+
+    window.updateShortRuleFromAdmin = function(id) {
+        const title = document.getElementById(`rule_title_${id}`).value;
+        const icon = document.getElementById(`rule_icon_${id}`).value;
+        const description = document.getElementById(`rule_desc_${id}`).value;
+        const itemsText = document.getElementById(`rule_items_${id}`).value;
+        const listItems = itemsText.split('\n').filter(item => item.trim() !== '');
+        
+        updateShortRule(id, { title, icon, description, listItems });
+        renderShortRules();
+        alert(`✅ Правило обновлено!`);
+    }
+
+    window.deleteShortRuleFromAdmin = function(id) {
+        if(confirm('Удалить правило?')) {
+            deleteShortRule(id);
+            renderShortRules();
+            alert('✅ Правило удалено');
+        }
+    }
+
+    // ========== ПОЛНЫЕ ПРАВИЛА ==========
+    function renderFullRules() {
+        const fullRules = getFullRules();
+        const container = document.getElementById('fullRulesSections');
+        if(!container) return;
+        
+        document.getElementById('warningText').value = fullRules.warningText || '';
+        
+        container.innerHTML = fullRules.sections.map((section, idx) => `
+            <div class="section-item" id="section-${idx}">
+                <input type="text" class="section-title-input" id="section_title_${idx}" value="${section.title.replace(/'/g, "\\'")}" placeholder="Название раздела">
+                <div id="section_content_${idx}">
+                    ${section.content.map((line, lineIdx) => `
+                        <div class="content-line">
+                            <input type="text" id="section_${idx}_line_${lineIdx}" value="${line.replace(/'/g, "\\'")}" style="flex:1">
+                            <button class="remove-line-btn" onclick="removeLine(${idx}, ${lineIdx})">✖</button>
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="add-line-btn" onclick="addLine(${idx})">+ Добавить строку</button>
+                <button class="delete-btn" onclick="removeSection(${idx})" style="margin-left: 10px;">🗑 Удалить раздел</button>
+                <button class="edit-btn" onclick="saveSection(${idx})" style="margin-left: 10px;">💾 Сохранить раздел</button>
+            </div>
+        `).join('');
+    }
+
+    window.saveWarningText = function() {
+        const newText = document.getElementById('warningText').value;
+        updateWarningText(newText);
+        alert('✅ Текст предупреждения сохранён!');
+    }
+
+    window.addLine = function(sectionIdx) {
+        const fullRules = getFullRules();
+        if (!fullRules.sections[sectionIdx]) return;
+        
+        fullRules.sections[sectionIdx].content.push("Новая строка");
+        updateFullRules(fullRules);
+        renderFullRules();
+    }
+
+    window.removeLine = function(sectionIdx, lineIdx) {
+        const fullRules = getFullRules();
+        if (!fullRules.sections[sectionIdx]) return;
+        
+        fullRules.sections[sectionIdx].content.splice(lineIdx, 1);
+        updateFullRules(fullRules);
+        renderFullRules();
+    }
+
+    window.saveSection = function(sectionIdx) {
+        const title = document.getElementById(`section_title_${sectionIdx}`).value;
+        const content = [];
+        
+        const fullRules = getFullRules();
+        const oldContentLength = fullRules.sections[sectionIdx]?.content.length || 0;
+        
+        for (let i = 0; i < oldContentLength + 5; i++) {
+            const input = document.getElementById(`section_${sectionIdx}_line_${i}`);
+            if (input && input.value.trim() !== '') {
+                content.push(input.value);
+            }
+        }
+        
+        if (content.length === 0) {
+            alert('Раздел не может быть пустым');
+            return;
+        }
+        
+        const fullRulesData = getFullRules();
+        fullRulesData.sections[sectionIdx] = { title, content };
+        updateFullRules(fullRulesData);
+        renderFullRules();
+        alert('✅ Раздел сохранён!');
+    }
+
+    window.addNewSection = function() {
+        const fullRules = getFullRules();
+        fullRules.sections.push({
+            title: "Новый раздел",
+            content: ["Новый пункт 1", "Новый пункт 2"]
+        });
+        updateFullRules(fullRules);
+        renderFullRules();
+    }
+
+    window.removeSection = function(sectionIdx) {
+        if(confirm('Удалить этот раздел?')) {
+            const fullRules = getFullRules();
+            fullRules.sections.splice(sectionIdx, 1);
+            updateFullRules(fullRules);
+            renderFullRules();
+            alert('✅ Раздел удалён');
+        }
+    }
+
+    // ========== ОТЗЫВЫ ==========
+    function renderReviewsAdmin() {
+        const reviews = getReviews();
+        const container = document.getElementById('reviewsList');
+        if(!container) return;
+        
+        if(reviews.length === 0) {
+            container.innerHTML = '<p>Нет отзывов</p>';
+            return;
+        }
+        
+        container.innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Рейтинг</th>
+                        <th>Отзыв</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${reviews.map(review => `
+                        <tr>
+                            <td>${review.id}</td>
+                            <td>${review.name}</td>
+                            <td>${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</td>
+                            <td style="max-width: 300px;">${review.text}</td>
+                            <td>${review.date}</td>
+                            <td>
+                                <select id="status_${review.id}" onchange="updateReviewStatus(${review.id}, this.value)">
+                                    <option value="pending" ${review.status === 'pending' ? 'selected' : ''}>⏳ На модерации</option>
+                                    <option value="approved" ${review.status === 'approved' ? 'selected' : ''}>✅ Одобрен</option>
+                                    <option value="rejected" ${review.status === 'rejected' ? 'selected' : ''}>❌ Отклонен</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="delete-btn" onclick="deleteReviewFromAdmin(${review.id})">🗑 Удалить</button>
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        `;
+    }
+
+    window.updateReviewStatus = function(id, status) {
+        updateReviewStatus(id, status);
+        renderReviewsAdmin();
+        alert('Статус обновлен');
+    }
+
+    window.deleteReviewFromAdmin = function(id) {
+        if(confirm('Удалить отзыв?')) {
+            deleteReview(id);
+            renderReviewsAdmin();
+            alert('Отзыв удален');
+        }
+    }
+
+    // ========== ЧАТ ==========
+    function renderChatAdmin() {
+        const messages = getChatMessages();
+        const container = document.getElementById('chatHistory');
+        if(!container) return;
+        
+        container.innerHTML = messages.map(msg => `
+            <div style="padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <strong style="color: ${msg.isAdmin ? '#ff8e53' : '#fff'}">${msg.name}:</strong>
+                <span>${msg.message}</span>
+                <span style="float: right; color: rgba(255,255,255,0.4); font-size: 12px;">${msg.time}</span>
+            </div>
+        `).join('');
+    }
+
+    window.sendAdminChatMessage = function() {
+        const message = document.getElementById('adminChatMessage').value.trim();
+        if(!message) return;
+        
+        const settings = getChatSettings();
+        const adminName = settings.adminName || 'Администратор';
+        addChatMessage(adminName, message, true, null);
+        document.getElementById('adminChatMessage').value = '';
+        renderChatAdmin();
+        alert('Сообщение отправлено в чат');
+    }
+
+    window.clearChatHistory = function() {
+        if(confirm('Очистить всю историю чата?')) {
+            clearChat();
+            renderChatAdmin();
+            alert('Чат очищен');
+        }
+    }
+
+    // ========== ПОЛЬЗОВАТЕЛИ ==========
+    function renderUsersAdmin() {
+        const users = getAllUsers();
+        const container = document.getElementById('usersList');
+        if (!container) return;
+        
+        if(users.length === 0) {
+            container.innerHTML = '<p>Нет зарегистрированных пользователей</p>';
+            return;
+        }
+        
+        container.innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Email</th>
+                        <th>Телефон</th>
+                        <th>Провайдер</th>
+                        <th>Регистрация</th>
+                        <th>Последний вход</th>
+                        <th>Бронирований</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${users.map(user => `
+                        <tr>
+                            <td>${user.id}</td>
+                            <td>${user.name}</td>
+                            <td>${user.email || '-'}</td>
+                            <td>${user.phone || '-'}</td>
+                            <td>${user.authProvider}</td>
+                            <td>${new Date(user.createdAt).toLocaleDateString()}</td>
+                            <td>${user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : '-'}</td>
+                            <td>${user.bookingsCount}</td>
+                            <td>
+                                <button class="delete-btn" onclick="deleteUserFromAdmin(${user.id})">🗑 Удалить</button>
+                            </td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        `;
+    }
+
+    function deleteUserFromAdmin(userId) {
+        if (confirm('Удалить пользователя? Все его данные будут потеряны.')) {
+            deleteUser(userId);
+            renderUsersAdmin();
+            renderStats();
+            alert('Пользователь удален');
+        }
+    }
+
+    // ========== НАСТРОЙКИ ЧАТА ==========
+    function loadChatSettings() {
+        const settings = getChatSettings();
+        document.getElementById('managerNameSetting').value = settings.managerName || 'Менеджер';
+        document.getElementById('adminNameSetting').value = settings.adminName || 'Администратор';
+        document.getElementById('welcomeMessageSetting').value = settings.welcomeMessage || 'Добро пожаловать! Чем могу помочь?';
+    }
+
+    function saveChatSettings() {
+        const settings = {
+            managerName: document.getElementById('managerNameSetting').value,
+            adminName: document.getElementById('adminNameSetting').value,
+            welcomeMessage: document.getElementById('welcomeMessageSetting').value
+        };
+        updateChatSettings(settings);
+        alert('Настройки чата сохранены!');
+    }
+
+    // ========== ВЫБОР ИКОНОК ==========
+    function openIconPicker(callback) {
+        iconPickerCallback = callback;
+        const modal = document.getElementById('iconPickerModal');
+        modal.classList.add('active');
+        
+        const iconsGrid = document.getElementById('iconsGrid');
+        const allIcons = getAllIcons();
+        
+        iconsGrid.innerHTML = allIcons.map(icon => `
+            <div class="icon-item" onclick="selectIcon('${icon}')">
+                <i class="fas ${icon}" style="font-size: 24px;"></i>
+                <span class="icon-name">${icon}</span>
+            </div>
+        `).join('');
+    }
+
+    function selectIcon(iconName) {
+        if (iconPickerCallback) {
+            iconPickerCallback(iconName);
+        }
+        closeIconPicker();
+    }
+
+    function closeIconPicker() {
+        document.getElementById('iconPickerModal').classList.remove('active');
+        iconPickerCallback = null;
+    }
+
+    function filterIcons() {
+        const search = document.getElementById('iconSearch').value.toLowerCase();
+        const allIcons = getAllIcons();
+        const filtered = allIcons.filter(icon => icon.toLowerCase().includes(search));
+        
+        const iconsGrid = document.getElementById('iconsGrid');
+        iconsGrid.innerHTML = filtered.map(icon => `
+            <div class="icon-item" onclick="selectIcon('${icon}')">
+                <i class="fas ${icon}" style="font-size: 24px;"></i>
+                <span class="icon-name">${icon}</span>
+            </div>
+        `).join('');
+    }
+
+    function openIconPickerForRule(ruleId) {
+        openIconPicker((icon) => {
+            const iconInput = document.getElementById(`rule_icon_${ruleId}`);
+            if (iconInput) {
+                iconInput.value = icon;
+                const previewIcon = iconInput.parentElement.querySelector('i');
+                if (previewIcon) {
+                    previewIcon.className = `fas ${icon}`;
+                }
+            }
+        });
+    }
+
+    function openIconPickerForNewRule() {
+        openIconPicker((icon) => {
+            document.getElementById('newRuleIcon').value = icon;
+        });
+    }
+
+    // ========== TELEGRAM ==========
+    function renderTelegramAdmin() {
+        const notifications = getTelegramNotifications();
+        const container = document.getElementById('telegramNotifications');
+        if(!container) return;
+        
+        const settings = getTelegramSettings();
+        document.getElementById('botToken').value = settings.token;
+        document.getElementById('chatId').value = settings.chatId;
+        
+        if(notifications.length === 0) {
+            container.innerHTML = '<p>Нет уведомлений</p>';
+            return;
+        }
+        
+        container.innerHTML = notifications.map(notif => `
+            <div style="padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); ${!notif.read ? 'background: rgba(255,107,107,0.1);' : ''}">
+                <div><strong>📨 ${notif.time}</strong></div>
+                <div style="white-space: pre-wrap;">${notif.message}</div>
+            </div>
+        `).join('');
+    }
+
+    window.saveTelegramSettings = function() {
+        const token = document.getElementById('botToken').value.trim();
+        const chatId = document.getElementById('chatId').value.trim();
+        updateTelegramSettings(token, chatId);
+        alert('Настройки Telegram сохранены!\n\nДля реальной отправки сообщений нужно настроить бекенд.');
+    }
+
+    window.clearTelegramNotifications = function() {
+        if(confirm('Очистить историю уведомлений?')) {
+            localStorage.removeItem('telegram_notifications');
+            renderTelegramAdmin();
+            alert('История очищена');
+        }
+    }
+
+    // ========== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ==========
+    window.switchTab = function(tab) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        
+        document.getElementById(`tab-${tab}`).classList.add('active');
+        event.target.classList.add('active');
+        
+        if(tab === 'cars') renderCars();
+        if(tab === 'orders') renderOrders();
+        if(tab === 'shortRules') renderShortRules();
+        if(tab === 'fullRules') renderFullRules();
+        if(tab === 'reviews') renderReviewsAdmin();
+        if(tab === 'chat') renderChatAdmin();
+        if(tab === 'users') renderUsersAdmin();
+        if(tab === 'chatSettings') loadChatSettings();
+        if(tab === 'telegram') renderTelegramAdmin();
+    }
+
+    // Инициализация
+    renderStats();
+    renderCars();
+    renderOrders();
+    renderShortRules();
+    renderFullRules();
+    renderReviewsAdmin();
+    renderChatAdmin();
+    renderUsersAdmin();
+    loadChatSettings();
+    renderTelegramAdmin();
+</script>
+</body>
+</html>
+// ========== НАСТРОЙКИ SMS/EMAIL В АДМИНКЕ ==========
+function saveSmsSettingsAdmin() {
+    const settings = {
+        apiKey: document.getElementById('smsApiKey').value.trim(),
+        sender: document.getElementById('smsSender').value.trim() || 'PRIME DRIVE',
+        testMode: document.getElementById('smsTestMode').checked
+    };
+    updateSmsSettings(settings);
+    alert('Настройки SMS сохранены!');
+}
+
+function saveEmailSettingsAdmin() {
+    // Для EmailJS
+    const serviceId = document.getElementById('emailjsServiceId').value.trim();
+    const templateId = document.getElementById('emailjsTemplateId').value.trim();
+    const publicKey = document.getElementById('emailjsPublicKey').value.trim();
+    
+    if (serviceId && templateId && publicKey) {
+        // Инициализируем EmailJS
+        if (typeof emailjs !== 'undefined') {
+            emailjs.init(publicKey);
+        }
+        localStorage.setItem('emailjs_config', JSON.stringify({ serviceId, templateId, publicKey }));
+        alert('Настройки Email сохранены!');
+    } else {
+        alert('Заполните все поля');
+    }
+}
+
+function renderSmsLogs() {
+    const logs = getSmsLogs();
+    const container = document.getElementById('smsLogsList');
+    if (!container) return;
+    
+    if (logs.length === 0) {
+        container.innerHTML = '<p>Нет логов отправки</p>';
+        return;
+    }
+    
+    container.innerHTML = logs.map(log => `
+        <div style="padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div><strong>📱 ${log.type === 'email' ? 'Email' : 'SMS'}</strong> | ${log.timestamp}</div>
+            <div>Кому: ${log.contact}</div>
+            <div>Код: <span style="color: #ff8e53; font-weight: bold;">${log.code}</span></div>
+            <div>Статус: ${log.status === 'sent' ? '✅ Отправлено' : '❌ Ошибка'}</div>
+        </div>
+    `).join('');
+}
+
+function clearSmsLogs() {
+    if (confirm('Очистить все логи?')) {
+        localStorage.removeItem('avtoprokat_sms_logs');
+        renderSmsLogs();
+        alert('Логи очищены');
+    }
+}
+
+// Обновляем switchTab
+const originalSwitchTab = window.switchTab;
+window.switchTab = function(tab) {
+    if (originalSwitchTab) originalSwitchTab(tab);
+    if (tab === 'smsSettings') {
+        document.getElementById('smsApiKey').value = smsSettings.apiKey || '';
+        document.getElementById('smsSender').value = smsSettings.sender || 'PRIME DRIVE';
+        document.getElementById('smsTestMode').checked = smsSettings.testMode || false;
+        
+        const emailConfig = JSON.parse(localStorage.getItem('emailjs_config') || '{}');
+        document.getElementById('emailjsServiceId').value = emailConfig.serviceId || '';
+        document.getElementById('emailjsTemplateId').value = emailConfig.templateId || '';
+        document.getElementById('emailjsPublicKey').value = emailConfig.publicKey || '';
+        
+        renderSmsLogs();
+    }
+}

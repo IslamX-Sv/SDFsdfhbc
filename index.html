@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PRIME Drive | Автопрокат в Грозном</title>
+    <meta name="description" content="Премиум автопрокат в Грозном. Большой выбор автомобилей, выгодные цены, 24/7 поддержка.">
+    <meta name="theme-color" content="#0A0A0A">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0A0A;
+            color: #FFFFFF;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A1A1A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F5E18B 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8960C 100%);
+            border: none;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #0A0A0A;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -8px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, #E5C85C 0%, #D4AF37 100%);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid rgba(212, 175, 55, 0.5);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #D4AF37;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo .gold {
+            color: #D4AF37;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 15px;
+            padding: 8px 16px;
+            border-radius: 50px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(212, 175, 55, 0.15);
+            color: #D4AF37;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .admin-icon {
+            background: rgba(255,255,255,0.05);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            color: #D4AF37;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .admin-icon:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.05);
+        }
+
+        .phone-link {
+            background: rgba(212, 175, 55, 0.15);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #D4AF37;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .phone-link:hover {
+            background: rgba(212, 175, 55, 0.25);
+        }
+
+        /* User Dropdown */
+        .user-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .user-btn {
+            background: rgba(212, 175, 55, 0.15);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: #D4AF37;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 50px;
+            background: #1a1a1a;
+            min-width: 220px;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .user-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: #D4AF37;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            flex-wrap: wrap;
+            padding: 60px 0;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 40px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #D4AF37;
+        }
+
+        .stat-item p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .hero-image i {
+            font-size: 280px;
+            background: linear-gradient(135deg, #D4AF37, #F5E18B);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Page Sections */
+        .page-section {
+            padding: 80px 0;
+            min-height: 60vh;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #D4AF37;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            color: rgba(255,255,255,0.5);
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        /* Cars Grid */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.08);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .car-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 30px 40px -20px rgba(0,0,0,0.5);
+        }
+
+        .car-image {
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.05);
+        }
+
+        .car-image i {
+            font-size: 80px;
+            color: #D4AF37;
+            opacity: 0.5;
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(212, 175, 55, 0.9);
+            color: #0A0A0A;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .car-info {
+            padding: 28px;
+        }
+
+        .car-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .car-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #D4AF37;
+            margin: 12px 0;
+        }
+
+        .car-price span {
+            font-size: 14px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 400;
+        }
+
+        .car-features {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+        }
+
+        .car-features span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .book-btn {
+            width: 100%;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 14px;
+            border-radius: 50px;
+            color: #D4AF37;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .book-btn:hover {
+            background: #D4AF37;
+            color: #0A0A0A;
+            border-color: #D4AF37;
+        }
+
+        /* Booking Form */
+        .booking-container {
+            background: linear-gradient(135deg, rgba(30,30,40,0.9), rgba(15,15,20,0.95));
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            padding: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 60px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .step.active {
+            background: linear-gradient(135deg, #D4AF37, #B8960C);
+            color: #0A0A0A;
+        }
+
+        .step.completed {
+            background: rgba(40, 167, 69, 0.3);
+            color: #28a745;
+        }
+
+        .booking-step {
+            display: none;
+        }
+
+        .booking-step.active-step {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #D4AF37;
+        }
+
+        .date-range {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .service-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .service-item.selected {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid #D4AF37;
+        }
+
+        .service-item input {
+            width: auto;
+            margin: 0;
+        }
+
+        .price-summary {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .price-row.total {
+            font-size: 20px;
+            font-weight: 800;
+            color: #D4AF37;
+            border-bottom: none;
+            padding-top: 15px;
+        }
+
+        /* Reviews Grid */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .review-name {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .review-rating {
+            color: #D4AF37;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #121212;
+            border-radius: 32px;
+            padding: 35px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            justify-content: center;
+        }
+
+        .star {
+            font-size: 32px;
+            cursor: pointer;
+            color: #333;
+            transition: 0.2s;
+        }
+
+        .star.active {
+            color: #D4AF37;
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chat-button {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #D4AF37, #B8960C);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.08);
+        }
+
+        .chat-button i {
+            font-size: 28px;
+            color: #0A0A0A;
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: #121212;
+            border-radius: 28px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-message.admin {
+            align-items: flex-start;
+        }
+
+        .chat-message.user {
+            align-items: flex-end;
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.08);
+            font-size: 14px;
+        }
+
+        .chat-message.admin .chat-bubble {
+            background: linear-gradient(135deg, #D4AF37, #B8960C);
+            color: #0A0A0A;
+            font-weight: 500;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            color: white;
+        }
+
+        .chat-input button {
+            background: #D4AF37;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: #0A0A0A;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container { padding: 0 30px; }
+            .hero-content h1 { font-size: 52px; }
+            .hero-image i { font-size: 180px; }
+            .section-title { font-size: 38px; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                padding: 20px 0;
+            }
+            
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .navbar {
+                position: relative;
+            }
+            
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 0;
+            }
+            
+            .hero-content h1 { font-size: 38px; }
+            .hero-image i { font-size: 120px; }
+            .hero-stats { justify-content: center; }
+            
+            .section { padding: 60px 0; }
+            .section-title { font-size: 32px; }
+            
+            .cars-grid { grid-template-columns: 1fr; }
+            .booking-container { padding: 30px 20px; }
+            
+            .date-range {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-steps {
+                flex-direction: column;
+            }
+            
+            .chat-window {
+                width: calc(100vw - 40px);
+                right: 20px;
+                left: 20px;
+                height: 60vh;
+            }
+            
+            .nav-buttons {
+                order: 3;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 32px; }
+            .section-title { font-size: 28px; }
+            .logo { font-size: 24px; }
+            .phone-link span { display: none; }
+            .phone-link { padding: 10px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="navbar">
+        <a href="index.html" class="logo">PRIME<span class="gold">DRIVE</span></a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" onclick="showPage('home')" class="nav-link active">Главная</a></li>
+            <li><a href="#" onclick="showPage('cars')" class="nav-link">Автопарк</a></li>
+            <li><a href="#" onclick="showPage('booking')" class="nav-link">Бронирование</a></li>
+            <li><a href="#" onclick="showPage('reviews')" class="nav-link">Отзывы</a></li>
+            <li><a href="rules.html">Правила</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <div id="userMenu" style="display: none;">
+                <div class="user-dropdown">
+                    <button class="user-btn" onclick="toggleUserMenu()">
+                        <i class="fas fa-user-circle"></i> <span id="userName">Профиль</span> <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-content" id="userDropdown">
+                        <a href="#" onclick="showProfile()"><i class="fas fa-id-card"></i> Мой профиль</a>
+                        <a href="#" onclick="showMyBookings()"><i class="fas fa-calendar-check"></i> Мои бронирования</a>
+                        <hr>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                    </div>
+                </div>
+            </div>
+            <div id="authButtons">
+                <a href="auth.html" class="btn-outline" style="padding: 10px 24px;">
+                    <i class="fas fa-user"></i> Войти
+                </a>
+            </div>
+            <a href="admin.html" class="admin-icon"><i class="fas fa-user-shield"></i></a>
+            <a href="tel:+79289998877" class="phone-link"><i class="fas fa-phone-alt"></i><span>+7 (928) 999-88-77</span></a>
+        </div>
+    </div>
+
+    <!-- Главная страница -->
+    <div id="homePage" class="page-section active-page">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Премиум автопрокат <span class="gold-gradient">в Грозном</span></h1>
+                <p>Эксклюзивные автомобили, полная страховка и безупречный сервис 24/7</p>
+                <button onclick="showPage('cars')" class="btn-primary"><i class="fas fa-car"></i> Выбрать авто</button>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Автомобилей</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24/7</h3>
+                        <p>Поддержка</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Страховка</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-car-side"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Автопарк -->
+    <div id="carsPage" class="page-section" style="display: none;">
+        <div class="section-header">
+            <span class="section-tag">НАШ АВТОПАРК</span>
+            <h2 class="section-title">Выберите <span class="gold-gradient">свой стиль</span></h2>
+            <div class="section-subtitle">Только проверенные автомобили премиум-класса</div>
+        </div>
+        <div class="cars-grid" id="carsGrid"></div>
+    </div>
+
+    <!-- Бронирование -->
+    <div id="bookingPage" class="page-section" style="display: none;">
+        <div class="booking-container">
+            <div class="booking-steps">
+                <div class="step active" id="step1Indicator">1. Выбор авто</div>
+                <div class="step" id="step2Indicator">2. Даты и услуги</div>
+                <div class="step" id="step3Indicator">3. Контактные данные</div>
+                <div class="step" id="step4Indicator">4. Подтверждение</div>
+            </div>
+
+            <!-- Шаг 1: Выбор авто -->
+            <div id="step1" class="booking-step active-step">
+                <h3 style="margin-bottom: 30px;">Выберите автомобиль</h3>
+                <div class="cars-grid" id="bookingCarsGrid"></div>
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn-primary" onclick="nextStep()" id="nextStep1Btn" disabled>Далее →</button>
+                </div>
+            </div>
+
+            <!-- Шаг 2: Даты и услуги -->
+            <div id="step2" class="booking-step">
+                <h3 style="margin-bottom: 30px;">Выберите даты и дополнительные услуги</h3>
+                <div class="form-group">
+                    <label>Период аренды</label>
+                    <div class="date-range">
+                        <input type="date" id="startDate" onchange="calculateTotal()">
+                        <input type="date" id="endDate" onchange="calculateTotal()">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Дополнительные услуги</label>
+                    <div class="services-list" id="servicesList"></div>
+                </div>
+
+                <div class="price-summary" id="priceSummary"></div>
+
+                <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: space-between;">
+                    <button class="btn-outline" onclick="prevStep()">← Назад</button>
+                    <button class="btn-primary" onclick="nextStep()" id="nextStep2Btn">Далее →</button>
+                </div>
+            </div>
+
+            <!-- Шаг 3: Контактные данные -->
+            <div id="step3" class="booking-step">
+                <h3 style="margin-bottom: 30px;">Ваши контактные данные</h3>
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" id="bookingName" placeholder="Иван Иванов">
+                </div>
+                <div class="form-group">
+                    <label>Номер телефона</label>
+                    <input type="tel" id="bookingPhone" placeholder="+7 (___) ___-__-__">
+                </div>
+                <div class="form-group">
+                    <label>Email (необязательно)</label>
+                    <input type="email" id="bookingEmail" placeholder="ivan@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea id="bookingComment" rows="3" placeholder="Ваши пожелания..."></textarea>
+                </div>
+                <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: space-between;">
+                    <button class="btn-outline" onclick="prevStep()">← Назад</button>
+                    <button class="btn-primary" onclick="nextStep()">Далее →</button>
+                </div>
+            </div>
+
+            <!-- Шаг 4: Подтверждение -->
+            <div id="step4" class="booking-step">
+                <h3 style="margin-bottom: 30px;">Подтверждение бронирования</h3>
+                <div id="confirmationDetails"></div>
+                <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: space-between;">
+                    <button class="btn-outline" onclick="prevStep()">← Назад</button>
+                    <button class="btn-primary" onclick="submitBooking()">Подтвердить бронирование</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Отзывы -->
+    <div id="reviewsPage" class="page-section" style="display: none;">
+        <div class="section-header">
+            <span class="section-tag">ОТЗЫВЫ</span>
+            <h2 class="section-title">Что говорят <span class="gold-gradient">наши клиенты</span></h2>
+            <div class="section-subtitle">Более 500 довольных клиентов</div>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+        <div style="text-align: center; margin-top: 40px;">
+            <button class="btn-outline" onclick="openReviewModal()"><i class="fas fa-star"></i> Оставить отзыв</button>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>© 2025 PRIME DRIVE | Автопрокат в Грозном | Премиум сервис</p>
+</div>
+
+<!-- Чат -->
+<div class="chat-widget">
+    <div class="chat-button" onclick="toggleChat()">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span><i class="fas fa-headset" style="color: #D4AF37;"></i> Чат с менеджером</span>
+            <i class="fas fa-times" onclick="toggleChat()" style="cursor:pointer; color:#D4AF37;"></i>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Напишите сообщение..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно отзыва -->
+<div id="reviewModal" class="modal">
+    <div class="modal-content">
+        <h3 style="margin-bottom: 20px;"><i class="fas fa-star" style="color:#D4AF37;"></i> Оставить отзыв</h3>
+        <input type="text" id="reviewName" placeholder="Ваше имя">
+        <div class="star-rating" id="starRating">
+            <span class="star" data-rating="1">★</span>
+            <span class="star" data-rating="2">★</span>
+            <span class="star" data-rating="3">★</span>
+            <span class="star" data-rating="4">★</span>
+            <span class="star" data-rating="5">★</span>
+        </div>
+        <textarea id="reviewText" rows="4" placeholder="Ваш отзыв..."></textarea>
+        <div style="display: flex; gap: 12px; margin-top: 25px;">
+            <button onclick="submitReview()" style="flex:1; background:#D4AF37; color:#0A0A0A; border:none; padding:14px; border-radius:50px; font-weight:700;">Отправить</button>
+            <button onclick="closeReviewModal()" style="flex:1; background:#2a2a2a; border:none; padding:14px; border-radius:50px; color:white;">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+    // Переменные для бронирования
+    let selectedCar = null;
+    let selectedServices = [];
+    let totalCost = 0;
+    let rentalDays = 0;
+
+    // Навигация по страницам
+    function showPage(page) {
+        document.querySelectorAll('.page-section').forEach(section => {
+            section.style.display = 'none';
+        });
+        document.getElementById(`${page}Page`).style.display = 'block';
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        if (page === 'cars') renderCars();
+        if (page === 'reviews') renderReviews();
+        if (page === 'booking') {
+            renderBookingCars();
+            resetBooking();
+        }
+        
+        // Закрываем мобильное меню
+        document.getElementById('navLinks').classList.remove('show');
+    }
+    
+    function toggleMobileMenu() {
+        document.getElementById('navLinks').classList.toggle('show');
+    }
+    
+    // Рендер машин на главной странице автопарка
+    function renderCars() {
+        const cars = getCars();
+        const grid = document.getElementById('carsGrid');
+        if (!grid) return;
+        
+        grid.innerHTML = cars.map(car => {
+            const hasPhoto = car.image && car.image.startsWith('data:image');
+            return `
+            <div class="car-card">
+                <div class="car-image">
+                    ${hasPhoto ? `<img src="${car.image}" alt="${car.name}">` : `<i class="fas fa-car"></i>`}
+                    <div class="car-badge">Проверен</div>
+                </div>
+                <div class="car-info">
+                    <div class="car-name">${escapeHtml(car.name)}</div>
+                    <div class="car-price">${car.price.toLocaleString()} ₽ <span>/ сутки</span></div>
+                    <div class="car-features">
+                        <span><i class="fas fa-gas-pump"></i> ${car.fuel || '95'}</span>
+                        <span><i class="fas fa-cog"></i> ${car.transmission || 'Автомат'}</span>
+                        <span><i class="fas fa-tachometer-alt"></i> ${car.consumption || '8л'}/100км</span>
+                    </div>
+                    <button class="book-btn" onclick="bookFromCars('${car.name.replace(/'/g, "\\'")}', ${car.id})">
+                        <i class="fas fa-calendar-check"></i> Забронировать
+                    </button>
+                </div>
+            </div>
+        `}).join('');
+    }
+    
+    // Рендер машин для бронирования
+    function renderBookingCars() {
+        const cars = getCars();
+        const grid = document.getElementById('bookingCarsGrid');
+        if (!grid) return;
+        
+        grid.innerHTML = cars.map(car => `
+            <div class="car-card" onclick="selectBookingCar(${car.id})" id="bookingCar_${car.id}" style="cursor: pointer;">
+                <div class="car-image">
+                    ${car.image && car.image.startsWith('data:image') ? `<img src="${car.image}" alt="${car.name}">` : `<i class="fas fa-car"></i>`}
+                    <div class="car-badge">Проверен</div>
+                </div>
+                <div class="car-info">
+                    <div class="car-name">${escapeHtml(car.name)}</div>
+                    <div class="car-price">${car.price.toLocaleString()} ₽ <span>/ сутки</span></div>
+                    <div class="car-features">
+                        <span><i class="fas fa-gas-pump"></i> ${car.fuel || '95'}</span>
+                        <span><i class="fas fa-cog"></i> ${car.transmission || 'Автомат'}</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        // Добавляем стиль для выбранной машины
+        if (selectedCar) {
+            const carDiv = document.getElementById(`bookingCar_${selectedCar.id}`);
+            if (carDiv) carDiv.style.border = '2px solid #D4AF37';
+        }
+    }
+    
+    function selectBookingCar(carId) {
+        const cars = getCars();
+        selectedCar = cars.find(c => c.id === carId);
+        
+        // Убираем выделение со всех
+        document.querySelectorAll('#bookingCarsGrid .car-card').forEach(card => {
+            card.style.border = '1px solid rgba(255,255,255,0.08)';
+        });
+        document.getElementById(`bookingCar_${carId}`).style.border = '2px solid #D4AF37';
+        
+        document.getElementById('nextStep1Btn').disabled = false;
+    }
+    
+    function bookFromCars(carName, carId) {
+        const cars = getCars();
+        selectedCar = cars.find(c => c.id === carId);
+        showPage('booking');
+        renderBookingCars();
+        document.getElementById(`bookingCar_${carId}`).style.border = '2px solid #D4AF37';
+        document.getElementById('nextStep1Btn').disabled = false;
+    }
+    
+    // Шаги бронирования
+    let currentStep = 1;
+    
+    function updateSteps() {
+        for (let i = 1; i <= 4; i++) {
+            const stepDiv = document.getElementById(`step${i}`);
+            const indicator = document.getElementById(`step${i}Indicator`);
+            if (stepDiv) {
+                if (i === currentStep) {
+                    stepDiv.classList.add('active-step');
+                    indicator.classList.add('active');
+                    indicator.classList.remove('completed');
+                } else {
+                    stepDiv.classList.remove('active-step');
+                    if (i < currentStep) {
+                        indicator.classList.add('completed');
+                        indicator.classList.remove('active');
+                    } else {
+                        indicator.classList.remove('completed', 'active');
+                    }
+                }
+            }
+        }
+    }
+    
+    function nextStep() {
+        if (currentStep === 1 && !selectedCar) {
+            alert('Выберите автомобиль');
+            return;
+        }
+        if (currentStep === 2) {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            if (!startDate || !endDate) {
+                alert('Выберите даты аренды');
+                return;
+            }
+            if (new Date(startDate) >= new Date(endDate)) {
+                alert('Дата окончания должна быть позже даты начала');
+                return;
+            }
+        }
+        if (currentStep === 3) {
+            const name = document.getElementById('bookingName').value.trim();
+            const phone = document.getElementById('bookingPhone').value.trim();
+            if (!name || !phone) {
+                alert('Заполните имя и телефон');
+                return;
+            }
+            updateConfirmation();
+        }
+        
+        if (currentStep < 4) {
+            currentStep++;
+            updateSteps();
+            if (currentStep === 2) calculateTotal();
+        }
+    }
+    
+    function prevStep() {
+        if (currentStep > 1) {
+            currentStep--;
+            updateSteps();
+        }
+    }
+    
+    function resetBooking() {
+        currentStep = 1;
+        selectedCar = null;
+        selectedServices = [];
+        updateSteps();
+        document.getElementById('startDate').value = '';
+        document.getElementById('endDate').value = '';
+        document.getElementById('bookingName').value = '';
+        document.getElementById('bookingPhone').value = '';
+        document.getElementById('bookingEmail').value = '';
+        document.getElementById('bookingComment').value = '';
+        document.getElementById('nextStep1Btn').disabled = true;
+        renderBookingCars();
+    }
+    
+    function calculateTotal() {
+        if (!selectedCar) return;
+        
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        
+        if (startDate && endDate) {
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            rentalDays = Math.max(1, Math.ceil((end - start) / (1000 * 60 * 60 * 24)));
+            
+            let baseCost = selectedCar.price * rentalDays;
+            let discount = 0;
+            if (rentalDays >= 30) discount = 0.20;
+            else if (rentalDays >= 7) discount = 0.10;
+            else if (rentalDays >= 3) discount = 0.05;
+            
+            let discountedCost = baseCost * (1 - discount);
+            let servicesCost = 0;
+            
+            const servicesList = document.getElementById('servicesList');
+            if (servicesList) {
+                const checkboxes = servicesList.querySelectorAll('input[type="checkbox"]:checked');
+                selectedServices = [];
+                checkboxes.forEach(cb => {
+                    const service = JSON.parse(cb.value);
+                    selectedServices.push(service);
+                    if (service.type === 'per_day') servicesCost += service.price * rentalDays;
+                    else servicesCost += service.price;
+                });
+            }
+            
+            totalCost = discountedCost + servicesCost;
+            
+            const summary = document.getElementById('priceSummary');
+            summary.innerHTML = `
+                <div class="price-row">
+                    <span>Аренда (${rentalDays} ${getDaysWord(rentalDays)})</span>
+                    <span>${baseCost.toLocaleString()} ₽</span>
+                </div>
+                ${discount > 0 ? `<div class="price-row">
+                    <span>Скидка (${discount * 100}%)</span>
+                    <span style="color: #28a745;">-${(baseCost * discount).toLocaleString()} ₽</span>
+                </div>` : ''}
+                <div class="price-row total">
+                    <span>Итого к оплате</span>
+                    <span style="color: #D4AF37;">${totalCost.toLocaleString()} ₽</span>
+                </div>
+            `;
+        }
+        
+        renderServices();
+    }
+    
+    function renderServices() {
+        const services = getExtraServices();
+        const container = document.getElementById('servicesList');
+        if (!container) return;
+        
+        container.innerHTML = services.map(service => `
+            <label class="service-item" onclick="toggleService(this, '${service.id}')">
+                <input type="checkbox" value='${JSON.stringify(service)}' onchange="calculateTotal()" style="width: 20px;">
+                <div style="flex:1">
+                    <strong><i class="fas ${service.icon}"></i> ${service.name}</strong>
+                    <div style="font-size: 12px; color: rgba(255,255,255,0.5);">
+                        ${service.type === 'per_day' ? `${service.price} ₽/сутки` : `${service.price} ₽ (разово)`}
+                    </div>
+                </div>
+            </label>
+        `);
+    }
+    
+    function toggleService(element, serviceId) {
+        const checkbox = element.querySelector('input[type="checkbox"]');
+        checkbox.checked = !checkbox.checked;
+        calculateTotal();
+    }
+    
+    function updateConfirmation() {
+        const name = document.getElementById('bookingName').value;
+        const phone = document.getElementById('bookingPhone').value;
+        const email = document.getElementById('bookingEmail').value;
+        const comment = document.getElementById('bookingComment').value;
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        
+        const servicesHtml = selectedServices.length > 0 ? 
+            `<div style="margin-top: 10px;"><strong>Услуги:</strong><br>${selectedServices.map(s => `• ${s.name}`).join('<br>')}</div>` : '';
+        
+        document.getElementById('confirmationDetails').innerHTML = `
+            <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 20px;">
+                <p><strong>🚗 Автомобиль:</strong> ${selectedCar.name}</p>
+                <p><strong>📅 Период:</strong> ${startDate} — ${endDate} (${rentalDays} ${getDaysWord(rentalDays)})</p>
+                <p><strong>💰 Стоимость:</strong> ${totalCost.toLocaleString()} ₽</p>
+                <p><strong>👤 Имя:</strong> ${escapeHtml(name)}</p>
+                <p><strong>📞 Телефон:</strong> ${escapeHtml(phone)}</p>
+                ${email ? `<p><strong>📧 Email:</strong> ${escapeHtml(email)}</p>` : ''}
+                ${comment ? `<p><strong>💬 Комментарий:</strong> ${escapeHtml(comment)}</p>` : ''}
+                ${servicesHtml}
+            </div>
+        `;
+    }
+    
+    function submitBooking() {
+        const session = getCurrentSession();
+        const name = document.getElementById('bookingName').value.trim();
+        const phone = document.getElementById('bookingPhone').value.trim();
+        const email = document.getElementById('bookingEmail').value.trim();
+        const comment = document.getElementById('bookingComment').value;
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        
+        if (!name || !phone) {
+            alert('Заполните имя и телефон');
+            return;
+        }
+        
+        const booking = {
+            carId: selectedCar.id,
+            carName: selectedCar.name,
+            clientName: name,
+            clientPhone: phone,
+            clientEmail: email || null,
+            startDate: startDate,
+            endDate: endDate,
+            days: rentalDays,
+            totalAmount: totalCost,
+            services: selectedServices,
+            comment: comment,
+            status: 'pending'
+        };
+        
+        addBooking(booking);
+        
+        alert(`✅ Спасибо, ${name}! Ваша заявка принята.\nМенеджер свяжется с вами в ближайшее время для подтверждения.`);
+        
+        resetBooking();
+        showPage('home');
+    }
+    
+    function getDaysWord(days) {
+        if (days % 10 === 1 && days % 100 !== 11) return 'день';
+        if (days % 10 >= 2 && days % 10 <= 4 && (days % 100 < 10 || days % 100 >= 20)) return 'дня';
+        return 'дней';
+    }
+    
+    // Отзывы
+    let selectedRating = 5;
+    
+    function renderReviews() {
+        const reviews = getApprovedReviews();
+        const grid = document.getElementById('reviewsGrid');
+        if (!grid) return;
+        
+        if (reviews.length === 0) {
+            grid.innerHTML = '<p style="text-align:center;">Пока нет отзывов. Будьте первым!</p>';
+            return;
+        }
+        
+        grid.innerHTML = reviews.map(review => `
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-name">${escapeHtml(review.name)}</span>
+                    <span class="review-rating">${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</span>
+                </div>
+                <div class="review-text">${escapeHtml(review.text)}</div>
+                <div class="review-date">${review.date}</div>
+            </div>
+        `).join('');
+    }
+    
+    function openReviewModal() {
+        const session = getCurrentSession();
+        if (session) {
+            document.getElementById('reviewName').value = session.name || '';
+        }
+        document.getElementById('reviewModal').classList.add('active');
+        document.getElementById('reviewText').value = '';
+        selectedRating = 5;
+        const stars = document.querySelectorAll('.star');
+        stars.forEach((s, i) => {
+            if (i < 5) s.classList.add('active');
+            else s.classList.remove('active');
+        });
+    }
+    
+    function closeReviewModal() {
+        document.getElementById('reviewModal').classList.remove('active');
+    }
+    
+    function submitReview() {
+        const name = document.getElementById('reviewName').value.trim();
+        const text = document.getElementById('reviewText').value.trim();
+        if (!name || !text) {
+            alert('Заполните имя и отзыв');
+            return;
+        }
+        addReview({ name, rating: selectedRating, text });
+        alert('Спасибо за отзыв! Он будет опубликован после проверки.');
+        closeReviewModal();
+        renderReviews();
+    }
+    
+    function initStars() {
+        const stars = document.querySelectorAll('.star');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.dataset.rating);
+                stars.forEach(s => s.classList.remove('active'));
+                for (let i = 0; i < selectedRating; i++) {
+                    stars[i].classList.add('active');
+                }
+            });
+        });
+        for (let i = 0; i < 5; i++) stars[i].classList.add('active');
+    }
+    
+    // Чат
+    function renderChat() {
+        const messages = getChatMessages();
+        const container = document.getElementById('chatMessages');
+        if (!container) return;
+        
+        container.innerHTML = messages.map(msg => `
+            <div class="chat-message ${msg.isAdmin ? 'admin' : 'user'}">
+                <div class="chat-name">${escapeHtml(msg.name)}</div>
+                <div class="chat-bubble">${escapeHtml(msg.message)}</div>
+                <div class="chat-time">${msg.time}</div>
+            </div>
+        `).join('');
+        container.scrollTop = container.scrollHeight;
+    }
+    
+    function toggleChat() {
+        const windowEl = document.getElementById('chatWindow');
+        windowEl.classList.toggle('active');
+        if (windowEl.classList.contains('active')) renderChat();
+    }
+    
+    function sendChatMessage() {
+        const session = getCurrentSession();
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        if (!message) return;
+        
+        const senderName = session ? session.name : 'Гость';
+        addChatMessage(senderName, message, false, session?.userId || null);
+        input.value = '';
+        renderChat();
+        
+        setTimeout(() => {
+            addChatMessage('Менеджер', 'Спасибо за сообщение! Я свяжусь с вами в ближайшее время.', true, null);
+            renderChat();
+        }, 1000);
+    }
+    
+    // Пользовательские функции
+    function updateAuthUI() {
+        const session = getCurrentSession();
+        const userMenu = document.getElementById('userMenu');
+        const authButtons = document.getElementById('authButtons');
+        
+        if (session && session.isAuthenticated) {
+            userMenu.style.display = 'block';
+            authButtons.style.display = 'none';
+            document.getElementById('userName').textContent = session.name || 'Профиль';
+        } else {
+            userMenu.style.display = 'none';
+            authButtons.style.display = 'flex';
+        }
+    }
+    
+    function logout() {
+        logoutUser();
+        updateAuthUI();
+        location.reload();
+    }
+    
+    function showProfile() {
+        const session = getCurrentSession();
+        if (session) {
+            alert(`👤 Профиль пользователя\n\nИмя: ${session.name}\nEmail: ${session.email || 'не указан'}\nТелефон: ${session.phone || 'не указан'}`);
+        }
+    }
+    
+    function showMyBookings() {
+        const session = getCurrentSession();
+        if (session) {
+            const userBookings = bookingsData.filter(b => b.clientPhone === session.phone || b.clientEmail === session.email);
+            if (userBookings.length === 0) {
+                alert('У вас пока нет бронирований');
+            } else {
+                let message = '📋 Ваши бронирования:\n\n';
+                userBookings.forEach(b => {
+                    message += `🚗 ${b.carName}\n📅 ${b.startDate} — ${b.endDate}\n💰 ${b.totalAmount}₽\n📊 Статус: ${bookingStatuses[b.status]?.name || b.status}\n\n`;
+                });
+                alert(message);
+            }
+        }
+    }
+    
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    // Инициализация
+    initStars();
+    updateAuthUI();
+    renderReviews();
+    
+    setInterval(() => {
+        if (document.getElementById('chatWindow')?.classList.contains('active')) {
+            renderChat();
+        }
+    }, 2000);
+</script>
+</body>
+</html>

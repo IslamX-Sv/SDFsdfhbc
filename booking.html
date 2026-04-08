@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронирование | Автопрокат Грозный</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0f0c1f 0%, #1a1a2e 50%, #0f0c1f 100%);
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .back-link {
+            background: rgba(255,255,255,0.1);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .booking-section {
+            padding: 40px 0;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+        }
+
+        .car-preview {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 20px;
+        }
+
+        .car-image {
+            text-align: center;
+            margin-bottom: 20px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .car-name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .car-price {
+            font-size: 28px;
+            color: #ff8e53;
+            margin-bottom: 15px;
+        }
+
+        .car-features {
+            color: rgba(255,255,255,0.7);
+            padding: 15px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .booking-form {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .date-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .services-list {
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .cost-breakdown {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cost-row.total {
+            border-bottom: none;
+            font-size: 24px;
+            font-weight: 800;
+            color: #ff8e53;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .promocode-row {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .promocode-row input {
+            flex: 1;
+        }
+
+        .promocode-row button {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 24px;
+            border-radius: 16px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            border: none;
+            padding: 18px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .availability-message {
+            padding: 12px;
+            border-radius: 12px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .container { padding: 0 20px; }
+            .booking-grid { grid-template-columns: 1fr; }
+            .navbar { flex-direction: column; }
+            .date-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="navbar">
+        <div class="logo">AUTO<span>PRO</span> • ГРОЗНЫЙ</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="index.html#cars">Автопарк</a></li>
+            <li><a href="rules.html">Правила</a></li>
+        </ul>
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Назад</a>
+    </div>
+
+    <div class="booking-section">
+        <h1 style="font-size: 48px; text-align: center; margin-bottom: 40px;">
+            Бронирование <span class="gradient-text">автомобиля</span>
+        </h1>
+
+        <div class="booking-grid">
+            <div class="car-preview">
+                <div class="car-image" id="bookingCarImage">
+                    <i class="fas fa-car" style="font-size: 100px; color: #ff6b6b;"></i>
+                </div>
+                <h2 class="car-name" id="bookingCarName">Mercedes-Benz E-Class</h2>
+                <div class="car-price" id="bookingCarPrice">6 900 ₽/сутки</div>
+                <div class="car-features" id="bookingCarFeatures">Премиум, Кожа, Wi-Fi</div>
+            </div>
+
+            <div class="booking-form">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Ваше имя *</label>
+                    <input type="text" id="clientName" placeholder="Иван Иванов">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Номер телефона *</label>
+                    <input type="tel" id="clientPhone" placeholder="+7 (___) ___-__-__">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="clientEmail" placeholder="ivan@example.com">
+                </div>
+
+                <div class="date-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-alt"></i> Дата начала *</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-check"></i> Дата окончания *</label>
+                        <input type="date" id="endDate">
+                    </div>
+                </div>
+
+                <div class="availability-message" id="availabilityMessage"></div>
+
+                <div class="services-list">
+                    <h3 style="margin-bottom: 15px;"><i class="fas fa-plus-circle"></i> Дополнительные услуги</h3>
+                    <div id="servicesContainer"></div>
+                </div>
+
+                <div class="cost-breakdown">
+                    <div class="cost-row">
+                        <span>Аренда на <span id="rentalDays">0</span> суток:</span>
+                        <span id="baseCost">0 ₽</span>
+                    </div>
+                    <div class="cost-row" id="discountRow" style="display:none;">
+                        <span>Скидка за долгосрок:</span>
+                        <span id="discountAmount" style="color:#28a745;">0 ₽</span>
+                    </div>
+                    <div class="cost-row">
+                        <span>Дополнительные услуги:</span>
+                        <span id="servicesCost">0 ₽</span>
+                    </div>
+                    <div class="cost-row" id="promocodeRow" style="display:none;">
+                        <span>Промокод:</span>
+                        <span id="promocodeDiscount" style="color:#28a745;">0 ₽</span>
+                    </div>
+                    <div class="cost-row total">
+                        <span>Итого к оплате:</span>
+                        <span id="totalCost">0 ₽</span>
+                    </div>
+                </div>
+
+                <div class="promocode-row">
+                    <input type="text" id="promocodeInput" placeholder="Промокод (если есть)">
+                    <button onclick="applyPromocode()">Применить</button>
+                </div>
+                <div id="promocodeMessage" style="font-size: 12px; margin-top: -10px; margin-bottom: 15px;"></div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-comment"></i> Комментарий к заказу</label>
+                    <textarea id="comment" rows="3" placeholder="Ваши пожелания..."></textarea>
+                </div>
+
+                <button class="submit-btn" id="submitBookingBtn" onclick="submitBooking()">
+                    <i class="fas fa-check-circle"></i> Забронировать
+                </button>
+
+                <p style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 15px;">
+                    Нажимая на кнопку, вы соглашаетесь с <a href="rules.html" style="color:#ff8e53;">правилами аренды</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>© 2025 Автопрокат Грозный | Все права защищены</p>
+</div>
+
+<script src="data.js"></script>
+<script src="booking.js"></script>
+<script>
+    initBooking();
+</script>
+</body>
+</html>

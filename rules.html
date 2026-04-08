@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правила и условия | Автопрокат Грозный</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0f0c1f 0%, #1a1a2e 50%, #0f0c1f 100%);
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .back-link {
+            background: rgba(255,255,255,0.1);
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .rules-section {
+            padding: 60px 0;
+        }
+
+        .rules-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .rules-header h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .rules-header p {
+            color: rgba(255,255,255,0.6);
+            font-size: 18px;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .rule-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,107,107,0.4);
+        }
+
+        .rule-icon {
+            font-size: 48px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+
+        .rule-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .rule-card p, .rule-card ul {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        .rule-card ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .rule-card li {
+            margin: 8px 0;
+        }
+
+        .rule-card i {
+            margin-right: 8px;
+            color: #ff8e53;
+        }
+
+        .full-rules {
+            background: rgba(255,255,255,0.03);
+            border-radius: 32px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .full-rules h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #ff8e53;
+        }
+
+        .full-rules h3 {
+            font-size: 22px;
+            margin: 25px 0 15px 0;
+            color: #ff6b6b;
+        }
+
+        .full-rules p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .full-rules ul, .full-rules ol {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+
+        .full-rules li {
+            color: rgba(255,255,255,0.7);
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .warning-box {
+            background: rgba(255,107,107,0.1);
+            border-left: 4px solid #ff6b6b;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 25px 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+
+        @media (max-width: 900px) {
+            .container { padding: 0 20px; }
+            .rules-header h1 { font-size: 36px; }
+            .navbar { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="navbar">
+        <div class="logo">AUTO<span>PRO</span> • ГРОЗНЫЙ</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="index.html#cars">Автопарк</a></li>
+            <li><a href="index.html#order">Заказать</a></li>
+            <li><a href="rules.html">Правила</a></li>
+        </ul>
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Вернуться на сайт</a>
+    </div>
+
+    <div class="rules-section">
+        <div class="rules-header">
+            <h1>Правила и <span class="gradient-text">условия</span></h1>
+            <p>Внимательно ознакомьтесь с условиями аренды автомобилей</p>
+        </div>
+
+        <div class="rules-grid" id="shortRulesGrid"></div>
+
+        <div class="full-rules" id="fullRulesContent"></div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="index.html#order" class="back-link" style="background: linear-gradient(135deg, #ff6b6b, #ff8e53); color: white; border: none; padding: 16px 40px; font-size: 18px;">
+                <i class="fas fa-check-circle"></i> Я согласен с правилами и хочу арендовать авто
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>© 2025 Автопрокат Грозный | Все права защищены | <a href="rules.html" style="color: #ff8e53;">Правила и условия</a></p>
+</div>
+
+<script src="data.js"></script>
+<script>
+    function renderShortRules() {
+        const rules = getShortRules();
+        const grid = document.getElementById('shortRulesGrid');
+        if (!grid) return;
+        
+        grid.innerHTML = rules.map(rule => `
+            <div class="rule-card">
+                <div class="rule-icon"><i class="fas ${rule.icon}"></i></div>
+                <h3>${rule.title}</h3>
+                ${rule.description ? `<p>${rule.description}</p>` : ''}
+                ${rule.listItems && rule.listItems.length ? `
+                    <ul>
+                        ${rule.listItems.map(item => `<li><i class="fas fa-check"></i> ${item}</li>`).join('')}
+                    </ul>
+                ` : ''}
+            </div>
+        `).join('');
+    }
+
+    function renderFullRules() {
+        const fullRules = getFullRules();
+        const container = document.getElementById('fullRulesContent');
+        if (!container) return;
+        
+        let warningHtml = '';
+        if (fullRules.warningText) {
+            warningHtml = `
+                <div class="warning-box">
+                    <i class="fas fa-exclamation-triangle" style="color: #ff6b6b; margin-right: 10px;"></i>
+                    <strong>Важно!</strong> ${fullRules.warningText}
+                </div>
+            `;
+        }
+        
+        let sectionsHtml = fullRules.sections.map(section => `
+            <h3>${section.title}</h3>
+            ${section.content.map(line => {
+                if (line.startsWith('-') || line.startsWith('•') || line.startsWith('📌') || line.startsWith('🚫')) {
+                    return `<p>${line}</p>`;
+                } else if (line.match(/^\d+\.\d+\./)) {
+                    return `<p>${line}</p>`;
+                } else {
+                    return `<p>${line}</p>`;
+                }
+            }).join('')}
+        `).join('');
+        
+        container.innerHTML = `
+            <h2>📜 Полный текст правил аренды</h2>
+            ${warningHtml}
+            ${sectionsHtml}
+        `;
+    }
+
+    renderShortRules();
+    renderFullRules();
+</script>
+</body>
+</html>
